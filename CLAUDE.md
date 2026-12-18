@@ -9,8 +9,8 @@ template overrides. All real application logic lives in
 
 ## Stack
 
-- **Plone**: 6.1 add-on (also installable on 6.0; classifiers list
-  Python 3.10–3.12).
+- **Plone**: runs on 6.2 in the parent buildout (`setup.py` classifiers
+  still list Plone 6.0 and Python 3.10–3.12).
 - **Theme engine**: Diazo, registered as `++theme++deliberations`.
 - **CSS**: SCSS → webpack 5 → `theme/dist/css/theme.css`.
 - **JS**: ES modules → webpack → `theme/dist/js/theme.js` (entry
@@ -35,7 +35,7 @@ will `git pull` — commit/stash before rebuilding.
 ## Layout
 
 ```
-setup.py                 1.x dist (current dev: 1.8.dev0)
+setup.py                 1.x dist (holds the version)
 base.cfg / buildout.cfg  standalone buildout (only used when developing this package alone, not via the parent)
 test_plone60.cfg         CI buildout for Plone 6.0
 src/plonetheme/deliberations/
@@ -133,8 +133,8 @@ must run the webpack build itself).
 - The Inter font is fetched from Google Fonts at runtime via
   `@import url(...)` at the top of `styles/theme.scss`. There is no
   local fallback bundled.
-- `webpack.config.js` aliases `react`, `react-dom`, and
-  `react-dom/test-utils` to `preact/compat`. Anything imported from
+- `webpack.config.js` aliases `react` and `react-dom` to `preact/compat`,
+  and `react-dom/test-utils` to `preact/test-utils`. Anything imported from
   React resolves to Preact — keep this in mind when copying snippets.
 - The dev server proxies `localhost:3000 → localhost:8080`. Plone must
   be running on 8080 (the parent buildout's default dev port from
